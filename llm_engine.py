@@ -1,4 +1,4 @@
-
+import streamlit as st
 import os
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -7,8 +7,20 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 # Load API key from .env file
 load_dotenv()
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+def get_google_api_key():
+    # First, check Streamlit Cloud Secrets
+    try:
+        api_key = st.secrets.get("GOOGLE_API_KEY")
+        if api_key:
+            return api_key
+    except Exception:
+        pass
 
+    # Otherwise, use local .env
+    return os.getenv("GOOGLE_API_KEY")
+
+
+GOOGLE_API_KEY = get_google_api_key()
 
 def initialize_gemini():
 
